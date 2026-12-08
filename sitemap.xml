@@ -2,15 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://soulburg.com/baidu_verify_codeva-i3SFezuWCz</loc>
-    
-    <lastmod>2026-12-08</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://soulburg.com/baidu_verify_codeva-A74oN4AWkG</loc>
     
     <lastmod>2026-12-08</lastmod>
@@ -21,6 +12,15 @@
   
   <url>
     <loc>https://soulburg.com/baidu_verify_codeva-avsjk3HsuE</loc>
+    
+    <lastmod>2026-12-08</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://soulburg.com/baidu_verify_codeva-i3SFezuWCz</loc>
     
     <lastmod>2026-12-08</lastmod>
     
@@ -668,7 +668,7 @@
 
   
   <url>
-    <loc>https://soulburg.com/tags/amazon-ads/</loc>
+    <loc>https://soulburg.com/tags/AI/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -676,27 +676,6 @@
   
   <url>
     <loc>https://soulburg.com/tags/cross-border/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://soulburg.com/tags/ads/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://soulburg.com/tags/pitfalls/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://soulburg.com/tags/AI/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -711,6 +690,27 @@
   
   <url>
     <loc>https://soulburg.com/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://soulburg.com/tags/amazon-ads/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://soulburg.com/tags/ads/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://soulburg.com/tags/pitfalls/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -880,14 +880,14 @@
 
   
   <url>
-    <loc>https://soulburg.com/categories/tech/</loc>
+    <loc>https://soulburg.com/categories/AI/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://soulburg.com/categories/AI/</loc>
+    <loc>https://soulburg.com/categories/tech/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
