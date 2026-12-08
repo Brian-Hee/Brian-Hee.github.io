@@ -542,7 +542,7 @@
   </url>
   
   <url>
-    <loc>https://soulburg.com/games/</loc>
+    <loc>https://soulburg.com/fun/</loc>
     
     <lastmod>2026-09-14</lastmod>
     
@@ -551,7 +551,7 @@
   </url>
   
   <url>
-    <loc>https://soulburg.com/fun/</loc>
+    <loc>https://soulburg.com/games/</loc>
     
     <lastmod>2026-09-14</lastmod>
     
@@ -773,14 +773,14 @@
   </url>
   
   <url>
-    <loc>https://soulburg.com/tags/small-market/</loc>
+    <loc>https://soulburg.com/tags/ad-structure/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://soulburg.com/tags/ad-structure/</loc>
+    <loc>https://soulburg.com/tags/small-market/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

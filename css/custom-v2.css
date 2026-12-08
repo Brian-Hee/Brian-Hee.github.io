@@ -385,3 +385,43 @@ body.page-sentences #post > * {
   height: 100% !important;
   object-position: center center;
 }
+
+/* Compact Butterfly banner for inner pages that already have a cover. */
+#page-header:not(.full_page):not(.not-top-img):is(.not-home-page, .post-bg) {
+  height: 240px !important;
+  min-height: 0 !important;
+}
+
+#page-header.not-home-page:not(.not-top-img) #page-site-info {
+  top: calc(50% + 30px);
+  transform: translateY(-50%);
+}
+
+#page-header.post-bg:not(.not-top-img) #post-info {
+  top: auto;
+  bottom: 22px;
+  transform: none;
+}
+
+#page-header.post-bg:not(.not-top-img) #post-info .post-title {
+  font-size: clamp(1.38rem, 3.6vw, 2rem);
+  line-height: 1.25;
+}
+
+#page-header:not(.full_page):not(.not-top-img):is(.not-home-page, .post-bg) + #content-inner.layout {
+  padding-top: 26px;
+}
+
+@media (max-width: 768px) {
+  #page-header:not(.full_page):not(.not-top-img):is(.not-home-page, .post-bg) {
+    height: 170px !important;
+  }
+
+  #page-header.post-bg:not(.not-top-img) #post-info {
+    bottom: 12px;
+  }
+
+  #page-header:not(.full_page):not(.not-top-img):is(.not-home-page, .post-bg) + #content-inner.layout {
+    padding-top: 16px;
+  }
+}
