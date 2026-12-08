@@ -1,9 +1,9 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta name="soulburg-release-id" content="1e12ef42-b101-4b06-8abf-610acafe97f1"><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>句子锦集 | 心中之城</title><meta name="author" content="汇桐"><meta name="copyright" content="汇桐"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="收集各类好句子，搞笑、励志、温暖、治愈，总有一句戳中你。         全部     搞笑     励志     温暖     治愈     人生感悟          .sentence-page { margin: 20px 0; } .sentence-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px">
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta name="soulburg-release-id" content="a3eca9d8-2cb0-4ad0-ab1b-7106d393e4cd"><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>句子锦集 | 心中之城</title><meta name="author" content="汇桐"><meta name="copyright" content="汇桐"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="收集各类好句子，搞笑、励志、温暖、治愈，总有一句戳中你。         全部     搞笑     励志     温暖     治愈     人生感悟      随机一句漂浮游动整齐              .sentence-surface{container-type:inline-size;position:relative;display:grid;align-content:cent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="句子锦集">
 <meta property="og:url" content="https://soulburg.com/sentences/">
 <meta property="og:site_name" content="心中之城">
-<meta property="og:description" content="收集各类好句子，搞笑、励志、温暖、治愈，总有一句戳中你。         全部     搞笑     励志     温暖     治愈     人生感悟          .sentence-page { margin: 20px 0; } .sentence-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px">
+<meta property="og:description" content="收集各类好句子，搞笑、励志、温暖、治愈，总有一句戳中你。         全部     搞笑     励志     温暖     治愈     人生感悟      随机一句漂浮游动整齐              .sentence-surface{container-type:inline-size;position:relative;display:grid;align-content:cent">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://soulburg.com/img/og-share.jpg">
 <meta property="article:published_time" content="2026-09-22T16:00:00.000Z">
@@ -236,40 +236,59 @@ btf.addGlobalFn('pjaxComplete', () => {
     <button class="sentence-tab" data-cat="heal">治愈</button>
     <button class="sentence-tab" data-cat="life">人生感悟</button>
   </div>
+  <div class="sentence-toolbar" data-sentence-collection="3"><button class="sentence-random" type="button">随机一句</button><div class="sentence-modes" role="group" aria-label="卡片状态"><input type="radio" name="sentence-mode" value="float" id="sentence-mode-float" checked><label for="sentence-mode-float">漂浮游动</label><input type="radio" name="sentence-mode" value="still" id="sentence-mode-still"><label for="sentence-mode-still">整齐</label></div></div>
+  <p class="sentence-status" role="status"></p>
+  <div class="sentence-feature" hidden></div>
   <div class="sentence-grid" id="sentenceGrid"></div>
 </div>
 
 <style>
-.sentence-page { margin: 20px 0; }
-.sentence-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; justify-content: center; }
-.sentence-tab { padding: 8px 20px; border: 1px solid #e0e0e0; background: #fff; border-radius: 20px; cursor: pointer; font-size: 14px; transition: all 0.3s; }
-.sentence-tab:hover { border-color: #49b1f5; color: #49b1f5; transform: translateY(-2px); }
-.sentence-tab.active { background: linear-gradient(135deg, #49b1f5, #6c5ce7); color: #fff; border-color: transparent; box-shadow: 0 4px 15px rgba(73,177,245,0.4); }
-.sentence-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 
-.sentence-card {
-  border-radius: 16px;
-  padding: 28px 24px;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-  transition: all 0.3s;
+.sentence-surface{container-type:inline-size;position:relative;display:grid;align-content:center;min-inline-size:0;padding:1.45rem;border-radius:18px;border:1px solid #a2a8bd55;background:var(--quote-paper,#f2eef8);color:var(--quote-ink,#312841)}
+.sentence-surface::before{content:'“';position:absolute;inset:0 auto auto .72rem;font:3.2rem Georgia,serif;color:var(--quote-ink,#312841);opacity:.15;pointer-events:none}
+.sentence-surface[data-quote-cat=funny]{--quote-paper:#fff0dc}
+.sentence-surface[data-quote-cat=inspire]{--quote-paper:#e7f0f8}
+.sentence-surface[data-quote-cat=warm]{--quote-paper:#f9e9e3}
+.sentence-surface[data-quote-cat=heal]{--quote-paper:#e8f3ec}
+.sentence-surface[data-quote-cat=life]{--quote-paper:#f0ebf8}
+.sentence-surface .sentence-text{margin:0;text-align:center;font:500 clamp(1rem,5cqw,1.2rem)/1.8 "Noto Serif SC","Songti SC",SimSun,serif;white-space:pre-wrap;overflow-wrap:anywhere;color:inherit}
+.sentence-surface .sentence-source{margin:.65rem 0 0;text-align:right;font-size:.8rem;color:inherit;opacity:.8;overflow-wrap:anywhere}
+[data-theme=dark] .sentence-surface{--quote-paper:#27283a;--quote-ink:#eeeaf7;background:#27283a}
+
+.sentence-page .sentence-tabs,.sentence-page .sentence-toolbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem;margin:0 0 1rem}
+.sentence-page button{border:1px solid #9b8aaf77;border-radius:100px;background:#ffffffa6;color:#453655;padding:.35rem .85rem;cursor:pointer;font:inherit}
+.sentence-page button:hover,.sentence-page button:focus-visible{outline:2px solid #8662a6;outline-offset:2px}
+.sentence-page .sentence-tab.active,.sentence-page .sentence-random{background:#554071;color:white}
+.sentence-page .sentence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;align-items:start}
+.sentence-page .sentence-card{display:grid;gap:.38rem;margin:0;min-width:0}
+.sentence-page .sentence-surface{aspect-ratio:1.618;min-height:min-content}
+.sentence-page .sentence-copy{justify-self:end;font-size:.78rem}
+.sentence-page .sentence-status{min-height:1.5em;text-align:center;font-size:.85rem}
+.sentence-page .sentence-feature{width:min(100%,31rem);margin:0 auto 1.15rem}
+.sentence-page .sentence-feature[hidden]{display:none}
+[data-theme=dark] .sentence-page button{background:#2b2637;color:#f4ebff}
+[data-theme=dark] .sentence-page .sentence-tab.active,[data-theme=dark] .sentence-page .sentence-random{background:#735792}
+.sentence-page .sentence-modes{display:inline-flex;gap:.2rem}
+.sentence-page .sentence-modes input{position:absolute;width:1px;height:1px;clip-path:inset(50%);margin:0;padding:0}
+.sentence-page .sentence-modes label{border:1px solid #9b8aaf77;border-radius:100px;padding:.35rem .85rem;cursor:pointer}
+.sentence-page .sentence-modes input:checked+label{background:#554071;color:white}
+.sentence-page .sentence-modes input:focus-visible+label{outline:2px solid #8662a6;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  .sentence-page:has(#sentence-mode-float:checked) .sentence-card .sentence-surface{
+    --drift-x:5px;--drift-y:-6px;--drift-time:9s;--drift-delay:-2s;
+    animation:sentence-drift var(--drift-time) var(--drift-delay) ease-in-out infinite;
+  }
+  .sentence-page:has(#sentence-mode-float:checked) .sentence-grid .sentence-card:nth-child(2n) .sentence-surface{--drift-x:-5px;--drift-y:5px;--drift-time:11s;--drift-delay:-6s}
+  .sentence-page:has(#sentence-mode-float:checked) .sentence-grid .sentence-card:nth-child(3n) .sentence-surface{--drift-x:4px;--drift-y:-4px;--drift-time:13s;--drift-delay:-8s}
+  .sentence-page:has(#sentence-mode-float:checked) .sentence-feature .sentence-surface{--drift-time:12s;--drift-delay:0s}
+  .sentence-page:has(#sentence-mode-float:checked) .sentence-card:is(:hover,:focus-within) .sentence-surface{animation-play-state:paused}
+  @keyframes sentence-drift{
+    0%,100%{transform:translate(0,0)}
+    30%{transform:translate(var(--drift-x),var(--drift-y))}
+    70%{transform:translate(calc(var(--drift-x) * -.55),calc(var(--drift-y) * -.45))}
+  }
 }
-.sentence-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-}
-.sentence-card .text { font-size: 16px; line-height: 1.8; color: #333; margin: 0 0 12px; font-weight: 500; }
-.sentence-card .source { font-size: 13px; color: #999; text-align: right; margin: 0; font-style: italic; }
-
-/* 分类渐变背景 */
-.sentence-card.cat-funny { background: linear-gradient(135deg, #ffeaa7, #fab1a0); }
-.sentence-card.cat-inspire { background: linear-gradient(135deg, #dfe6e9, #81ecec); }
-.sentence-card.cat-warm { background: linear-gradient(135deg, #ffeaa7, #fdcb6e); }
-.sentence-card.cat-heal { background: linear-gradient(135deg, #fab1a0, #ff7675); }
-.sentence-card.cat-life { background: linear-gradient(135deg, #dfe6e9, #a29bfe); }
-
-[data-theme="dark"] .sentence-card .text { color: rgba(255,255,255,0.9); }
-[data-theme="dark"] .sentence-card .source { color: rgba(255,255,255,0.5); }
-[data-theme="dark"] .sentence-tab { background: rgba(28,28,34,0.9); color: rgba(255,255,255,0.85); border-color: #444; }
+@media(prefers-reduced-motion:no-preference){.sentence-page .sentence-feature .sentence-surface{animation:sentence-appear .24s ease-out}@keyframes sentence-appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 
 <script>
@@ -312,32 +331,94 @@ const sentences = [
 ];
 
 const catNames = {funny:"搞笑", inspire:"励志", warm:"温暖", heal:"治愈", life:"人生感悟"};
-const grid = document.getElementById('sentenceGrid');
-
-function renderSentences(cat) {
-  const list = cat === 'all' ? sentences : sentences.filter(s => s.cat === cat);
-  grid.innerHTML = list.map(s => `
-    <div class="sentence-card cat-${s.cat}">
-      <p class="text">${s.text}</p>
-      <p class="source">—— ${s.source}</p>
-    </div>
-  `).join('');
-}
-
-document.querySelectorAll('.sentence-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.sentence-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    renderSentences(tab.dataset.cat);
+(() => {
+  const grid=document.getElementById('sentenceGrid');
+  if(!grid)return;
+  const page=grid.closest('.sentence-page');
+  const tabs=[...page.querySelectorAll('.sentence-tab')];
+  const featured=page.querySelector('.sentence-feature');
+  const random=page.querySelector('.sentence-random');
+  const status=page.querySelector('.sentence-status');
+  const modes=[...page.querySelectorAll('.sentence-modes input')];
+  const modeKey='soulburg-sentence-motion';
+  function setMode(mode) {
+    for(const option of modes)option.checked=option.value===(mode==='still'?'still':'float');
+  }
+  let preferred;
+  try{preferred=localStorage.getItem(modeKey);}catch{}
+  setMode(preferred);
+  for(const option of modes)option.addEventListener('change',()=>{
+    if(option.checked)try{localStorage.setItem(modeKey,option.value);}catch{}
   });
-});
-
-renderSentences('all');
+  let visible=sentences, previous;
+  const decode=value=>String(value??'').replace(/&(amp|lt|gt|quot|#39);/g,
+    (_,key)=>({amp:'&',lt:'<',gt:'>',quot:'"', '#39':"'"})[key]);
+  function renderCard(entry) {
+    const card=document.createElement('article');
+    card.className='sentence-card';
+    const surface=document.createElement('div');
+    surface.className='sentence-surface';
+    surface.dataset.quoteCat=entry.cat;
+    const text=document.createElement('p');
+    text.className='sentence-text';
+    text.textContent=decode(entry.text);
+    surface.append(text);
+    if(entry.source) {
+      const source=document.createElement('p');
+      source.className='sentence-source';
+      source.textContent='—— '+decode(entry.source);
+      surface.append(source);
+    }
+    const copy=document.createElement('button');
+    copy.type='button';
+    copy.className='sentence-copy';
+    copy.textContent='复制';
+    copy.addEventListener('click',async()=>{
+      const words=decode(entry.text)+(entry.source?'\n—— '+decode(entry.source):'');
+      try {
+        await navigator.clipboard.writeText(words);
+        copy.textContent='已复制';
+        status.textContent='句子已复制';
+      } catch {
+        const selection=window.getSelection();
+        const range=document.createRange();
+        range.selectNodeContents(surface);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent='已选中句子，可手动复制';
+      }
+    });
+    card.append(surface,copy);
+    return card;
+  }
+  function show(tab) {
+    for(const item of tabs){
+      item.classList.toggle('active',item===tab);
+      item.setAttribute('aria-pressed',String(item===tab));
+    }
+    visible=tab.dataset.cat==='all'?sentences:sentences.filter(entry=>entry.cat===tab.dataset.cat);
+    grid.replaceChildren(...visible.map(renderCard));
+    featured.hidden=true;
+    previous=undefined;
+    random.disabled=!visible.length;
+    status.textContent=visible.length?'':'这个分类还没有句子';
+  }
+  for(const tab of tabs)tab.addEventListener('click',()=>show(tab));
+  random.addEventListener('click',()=>{
+    const choices=visible.length>1?visible.filter(entry=>entry!==previous):visible;
+    if(!choices.length)return;
+    previous=choices[Math.floor(Math.random()*choices.length)];
+    featured.replaceChildren(renderCard(previous));
+    featured.hidden=false;
+    status.textContent='已抽出一句';
+  });
+  show(tabs.find(tab=>tab.dataset.cat==='all'));
+})();
 </script>
 </div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/pinwheel.webp" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">汇桐</div><div class="author-info-description">想到什么写什么，看见什么记什么。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">41</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">30</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">5</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/Brian-Hee"><i class="fab fa-github"></i><span>关注我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/Brian-Hee" target="_blank" title="GitHub"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:hello@soulburg.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #EA4335;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #FF7242;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content"><div style="text-align:center"><strong>欢迎来到心中之城 🏠</strong><p>这里没有固定栏目，只是一个随手记录生活的地方。<br>想到什么写什么，看见什么记什么，<br>收集日子里的美好。</p><img src="/img/wechat-qrcode.jpg" alt="" style="width:108px;border-radius:8px;display:block;margin:12px auto 0" loading='lazy'><p>扫码关注公众号「洛神赋」<br>第一时间收到更新。。</p></div></div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/posts/ai-workflow-2026/" title="从 &quot;我问 AI 答&quot; 到 &quot;AI 主动找我&quot;：2026 年小卖家的 AI 工作流长什么样"><img src="/img/cover-ai-workflow.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="从 &quot;我问 AI 答&quot; 到 &quot;AI 主动找我&quot;：2026 年小卖家的 AI 工作流长什么样"/ loading='lazy'></a><div class="content"><a class="title" href="/posts/ai-workflow-2026/" title="从 &quot;我问 AI 答&quot; 到 &quot;AI 主动找我&quot;：2026 年小卖家的 AI 工作流长什么样">从 &quot;我问 AI 答&quot; 到 &quot;AI 主动找我&quot;：2026 年小卖家的 AI 工作流长什么样</a><time datetime="2026-11-10T08:30:00.000Z" title="发表于 2026-11-10 16:30:00">2026-11-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/workbuddy-invite/" title="腾讯出的这个AI办公神器，我用了两周，把摸鱼时间翻倍了"><img src="/img/workbuddy/cover-workbuddy-future.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="腾讯出的这个AI办公神器，我用了两周，把摸鱼时间翻倍了"/ loading='lazy'></a><div class="content"><a class="title" href="/posts/workbuddy-invite/" title="腾讯出的这个AI办公神器，我用了两周，把摸鱼时间翻倍了">腾讯出的这个AI办公神器，我用了两周，把摸鱼时间翻倍了</a><time datetime="2026-11-06T06:00:00.000Z" title="发表于 2026-11-06 14:00:00">2026-11-06</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/amazon-ads-keyword-groups/" title="亚马逊广告：关键词组能替代手动拓词吗？四个案例的真实答案"><img src="/img/cover-amazon-ads.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="亚马逊广告：关键词组能替代手动拓词吗？四个案例的真实答案"/ loading='lazy'></a><div class="content"><a class="title" href="/posts/amazon-ads-keyword-groups/" title="亚马逊广告：关键词组能替代手动拓词吗？四个案例的真实答案">亚马逊广告：关键词组能替代手动拓词吗？四个案例的真实答案</a><time datetime="2026-11-03T08:30:00.000Z" title="发表于 2026-11-03 16:30:00">2026-11-03</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/amazon-ads-bis-vcpm/" title="亚马逊广告：品牌推广里那个按千次曝光付费的目标，到底怎么用？"><img src="/img/cover-amazon-ads.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="亚马逊广告：品牌推广里那个按千次曝光付费的目标，到底怎么用？"/ loading='lazy'></a><div class="content"><a class="title" href="/posts/amazon-ads-bis-vcpm/" title="亚马逊广告：品牌推广里那个按千次曝光付费的目标，到底怎么用？">亚马逊广告：品牌推广里那个按千次曝光付费的目标，到底怎么用？</a><time datetime="2026-11-03T08:00:00.000Z" title="发表于 2026-11-03 16:00:00">2026-11-03</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/posts/amazon-ads-haiwang-vs-value/" title="亚马逊广告：广告圈两大门派——海王撒网和价值钓鱼，你站哪边？"><img src="/img/cover-amazon-ads.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="亚马逊广告：广告圈两大门派——海王撒网和价值钓鱼，你站哪边？"/ loading='lazy'></a><div class="content"><a class="title" href="/posts/amazon-ads-haiwang-vs-value/" title="亚马逊广告：广告圈两大门派——海王撒网和价值钓鱼，你站哪边？">亚马逊广告：广告圈两大门派——海王撒网和价值钓鱼，你站哪边？</a><time datetime="2026-11-03T07:30:00.000Z" title="发表于 2026-11-03 15:30:00">2026-11-03</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span></div>
           <ul class="card-category-list" id="aside-cat-list">
             <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/AI/"><span class="card-category-list-name">AI</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/%E5%B7%A5%E5%85%B7/"><span class="card-category-list-name">工具</span><span class="card-category-list-count">1</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/thinking/"><span class="card-category-list-name">思考与认知</span><span class="card-category-list-count">9</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/tech/"><span class="card-category-list-name">技术分享</span><span class="card-category-list-count">27</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/life/"><span class="card-category-list-name">生活随笔</span><span class="card-category-list-count">3</span></a></li>
-          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/money/" style="font-size: 1.23em; color: #999ea6">赚钱</a> <a href="/tags/ad-structure/" style="font-size: 1.14em; color: #999b9d">广告结构</a> <a href="/tags/ACOS/" style="font-size: 1.14em; color: #999b9d">ACOS</a> <a href="/tags/AI/" style="font-size: 1.28em; color: #99a0aa">AI</a> <a href="/tags/cross-border/" style="font-size: 1.5em; color: #99a9bf">跨境电商</a> <a href="/tags/startup/" style="font-size: 1.14em; color: #999b9d">创业</a> <a href="/tags/traffic/" style="font-size: 1.1em; color: #999">流量</a> <a href="/tags/multi-site/" style="font-size: 1.14em; color: #999b9d">多站点运营</a> <a href="/tags/%E6%95%88%E7%8E%87/" style="font-size: 1.14em; color: #999b9d">效率</a> <a href="/tags/small-market/" style="font-size: 1.1em; color: #999">小语种站点</a> <a href="/tags/social-media/" style="font-size: 1.14em; color: #999b9d">社媒营销</a> <a href="/tags/ads/" style="font-size: 1.32em; color: #99a2ae">广告投放</a> <a href="/tags/budget/" style="font-size: 1.14em; color: #999b9d">预算策略</a> <a href="/tags/peak-season/" style="font-size: 1.14em; color: #999b9d">旺季运营</a> <a href="/tags/TikTok/" style="font-size: 1.23em; color: #999ea6">TikTok</a> <a href="/tags/SEO/" style="font-size: 1.14em; color: #999b9d">SEO</a> <a href="/tags/foreign-trade/" style="font-size: 1.37em; color: #99a4b2">外贸获客</a> <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" style="font-size: 1.1em; color: #999">工作流</a> <a href="/tags/bidding/" style="font-size: 1.14em; color: #999b9d">竞价策略</a> <a href="/tags/keywords/" style="font-size: 1.23em; color: #999ea6">关键词</a> <a href="/tags/%E5%93%81%E7%89%8C%E8%BF%90%E8%90%A5/" style="font-size: 1.1em; color: #999">品牌运营</a> <a href="/tags/mindset/" style="font-size: 1.41em; color: #99a5b7">认知</a> <a href="/tags/client-acquisition/" style="font-size: 1.19em; color: #999da1">客户开发</a> <a href="/tags/side-hustle/" style="font-size: 1.19em; color: #999da1">副业</a> <a href="/tags/amazon-ads/" style="font-size: 1.46em; color: #99a7bb">亚马逊广告</a> <a href="/tags/blog-notes/" style="font-size: 1.1em; color: #999">建站心得</a> <a href="/tags/tools/" style="font-size: 1.23em; color: #999ea6">工具</a> <a href="/tags/pitfalls/" style="font-size: 1.23em; color: #999ea6">避坑</a> <a href="/tags/health/" style="font-size: 1.14em; color: #999b9d">健康</a> <a href="/tags/tutorial/" style="font-size: 1.19em; color: #999da1">教程</a></div></div><div class="card-widget card-archives">
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/amazon-ads/" style="font-size: 1.46em; color: #99a7bb">亚马逊广告</a> <a href="/tags/side-hustle/" style="font-size: 1.19em; color: #999da1">副业</a> <a href="/tags/%E6%95%88%E7%8E%87/" style="font-size: 1.14em; color: #999b9d">效率</a> <a href="/tags/money/" style="font-size: 1.23em; color: #999ea6">赚钱</a> <a href="/tags/AI/" style="font-size: 1.28em; color: #99a0aa">AI</a> <a href="/tags/foreign-trade/" style="font-size: 1.37em; color: #99a4b2">外贸获客</a> <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" style="font-size: 1.1em; color: #999">工作流</a> <a href="/tags/ads/" style="font-size: 1.32em; color: #99a2ae">广告投放</a> <a href="/tags/bidding/" style="font-size: 1.14em; color: #999b9d">竞价策略</a> <a href="/tags/cross-border/" style="font-size: 1.5em; color: #99a9bf">跨境电商</a> <a href="/tags/social-media/" style="font-size: 1.14em; color: #999b9d">社媒营销</a> <a href="/tags/%E5%93%81%E7%89%8C%E8%BF%90%E8%90%A5/" style="font-size: 1.1em; color: #999">品牌运营</a> <a href="/tags/client-acquisition/" style="font-size: 1.19em; color: #999da1">客户开发</a> <a href="/tags/ACOS/" style="font-size: 1.14em; color: #999b9d">ACOS</a> <a href="/tags/TikTok/" style="font-size: 1.23em; color: #999ea6">TikTok</a> <a href="/tags/peak-season/" style="font-size: 1.14em; color: #999b9d">旺季运营</a> <a href="/tags/ad-structure/" style="font-size: 1.14em; color: #999b9d">广告结构</a> <a href="/tags/small-market/" style="font-size: 1.1em; color: #999">小语种站点</a> <a href="/tags/keywords/" style="font-size: 1.23em; color: #999ea6">关键词</a> <a href="/tags/budget/" style="font-size: 1.14em; color: #999b9d">预算策略</a> <a href="/tags/tools/" style="font-size: 1.23em; color: #999ea6">工具</a> <a href="/tags/health/" style="font-size: 1.14em; color: #999b9d">健康</a> <a href="/tags/multi-site/" style="font-size: 1.14em; color: #999b9d">多站点运营</a> <a href="/tags/pitfalls/" style="font-size: 1.23em; color: #999ea6">避坑</a> <a href="/tags/startup/" style="font-size: 1.14em; color: #999b9d">创业</a> <a href="/tags/traffic/" style="font-size: 1.1em; color: #999">流量</a> <a href="/tags/tutorial/" style="font-size: 1.19em; color: #999da1">教程</a> <a href="/tags/SEO/" style="font-size: 1.14em; color: #999b9d">SEO</a> <a href="/tags/blog-notes/" style="font-size: 1.1em; color: #999">建站心得</a> <a href="/tags/mindset/" style="font-size: 1.41em; color: #99a5b7">认知</a></div></div><div class="card-widget card-archives">
     <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span></div>
   
     <ul class="card-archive-list">
@@ -370,4 +451,4 @@ renderSentences('all');
         </li>
       
     </ul>
-  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">41</div></div><div class="webinfo-item"><div class="item-name">运行时间 :</div><div class="item-count" id="runtimeshow" data-publishDate="2026-09-13T00:00:00.000Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总字数 :</div><div class="item-count">50.6k</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-08T03:07:10.813Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 汇桐</span></div><div class="footer_custom_text">心中之城</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="/js/tw_cn.js?v=5.7.0"></script><div class="js-pjax"></div><script src="/js/home-filter.js"></script><script src="/js/clicklove.js"></script><script src="/js/avatar-spin.js"></script><script src="/js/page-detect.js"></script><script src="/js/mouse-stars.js"></script><script src="/js/banner-rotate.js?v=20261020"></script><script src="/js/wallpaper-data.js?v=20261023a"></script><script src="/js/inner-banner.js?v=20261023a"></script><script src="/js/wechat-follow.js?v=20261020"></script><script src="/js/author-card.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.0"></script></div></div></body></html>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">41</div></div><div class="webinfo-item"><div class="item-name">运行时间 :</div><div class="item-count" id="runtimeshow" data-publishDate="2026-09-13T00:00:00.000Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总字数 :</div><div class="item-count">50.6k</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-08T03:37:24.587Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By 汇桐</span></div><div class="footer_custom_text">心中之城</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><script src="/js/tw_cn.js?v=5.7.0"></script><div class="js-pjax"></div><script src="/js/home-filter.js"></script><script src="/js/clicklove.js"></script><script src="/js/avatar-spin.js"></script><script src="/js/page-detect.js"></script><script src="/js/mouse-stars.js"></script><script src="/js/banner-rotate.js?v=20261020"></script><script src="/js/wallpaper-data.js?v=20261023a"></script><script src="/js/inner-banner.js?v=20261023a"></script><script src="/js/wechat-follow.js?v=20261020"></script><script src="/js/author-card.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.7.0"></script></div></div></body></html>
