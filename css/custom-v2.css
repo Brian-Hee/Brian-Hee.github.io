@@ -417,8 +417,23 @@ body.page-sentences #post > * {
     height: 170px !important;
   }
 
+  #page-header.post-bg:not(.full_page):not(.not-top-img) {
+    display: flex;
+    align-items: flex-end;
+    height: auto !important;
+    min-height: 170px !important;
+    padding-top: 60px;
+  }
+
   #page-header.post-bg:not(.not-top-img) #post-info {
-    bottom: 12px;
+    position: relative;
+    bottom: auto;
+    padding-bottom: 12px;
+  }
+
+  #page-header.post-bg:not(.not-top-img) #post-info .post-title {
+    margin-top: 0;
+    margin-bottom: 6px;
   }
 
   #page-header:not(.full_page):not(.not-top-img):is(.not-home-page, .post-bg) + #content-inner.layout {
