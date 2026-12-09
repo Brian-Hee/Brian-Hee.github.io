@@ -455,6 +455,12 @@ body.page-sentences #post > * {
 #page-header.full_page #scroll-down .scroll-down-effects {
   line-height: 1;
 }
+#body-wrap:has(#page-header.soulburg-home-banner) #content-inner.layout {
+  padding-top: 24px;
+}
+#body-wrap:has(#page-header.soulburg-home-banner) #footer .footer-other {
+  padding-block: 18px;
+}
 #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .home-filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -526,7 +532,20 @@ body.page-sentences #post > * {
     padding-top: 13px;
   }
   #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .home-filter-bar {
-    margin-bottom: 12px;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  #body-wrap:has(#page-header.soulburg-home-banner) .home-filter-bar a {
+    padding: 7px 8px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .recent-post-item .post_cover {
+    flex: none;
+    height: clamp(150px, 46vw, 190px) !important;
+  }
+  #body-wrap:has(#page-header.soulburg-home-banner) #footer .footer-other {
+    padding-block: 10px;
   }
   #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .recent-post-item {
     height: auto !important;
