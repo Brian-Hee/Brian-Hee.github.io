@@ -822,28 +822,14 @@ body.page-sentences #post > * {
   background: linear-gradient(125deg, #152c30 0%, #223136 48%, #171f25 100%);
   color: #f0e5ce;
 }
-.archive-library-title { display: flex; gap: 15px; align-items: center; }
-.archive-library-seal {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  aspect-ratio: 1;
-  border: 1px solid #d29b81;
-  border-radius: 7px;
-  background: #783e38;
-  color: #ffe3c7;
-  font-size: 34px;
-  font-family: KaiTi, STKaiti, serif;
-  line-height: 1;
-}
-.archive-stream .archive-library-heading h2 {
+.archive-stream .archive-library-count {
   margin: 0;
+  text-align: center;
   color: var(--library-gold);
-  font: 700 clamp(32px, 5vw, 52px)/1.12 KaiTi, STKaiti, "Noto Serif CJK SC", serif;
-  letter-spacing: .12em;
+  font-size: 21px;
+  font-weight: 650;
 }
-.archive-stream .archive-library-heading p { margin: 7px 0 0; }
-.archive-stream .archive-months { margin-top: 16px; }
+.archive-stream .archive-months { margin-top: 12px; justify-content: center; }
 .archive-stream .archive-months a {
   background: #223739;
   border-color: #927e55;
@@ -958,7 +944,6 @@ body.page-sentences #post > * {
 .section-article-index #page .tag-index .tag-cloud-list a:hover .section-tag-count { background: rgba(255,255,255,.18); }
 @media (max-width: 768px) {
   .archive-stream .archive-stream-intro { padding: 18px 14px; }
-  .archive-library-seal { width: 49px; font-size: 30px; }
   .archive-stream .archive-month { padding: 12px; }
   .archive-stream .archive-month-posts { grid-template-columns: minmax(0, 1fr); gap: 7px; }
   .section-article-index #page .tag-index .tag-cloud-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
