@@ -4,27 +4,6 @@
   const section = parts[0];
   if (section === "about" && parts.length === 1) {
     document.body.classList.add("section-reviewed", "section-about");
-    const sidebar = document.querySelector("#aside-content");
-    if (sidebar) {
-      const headings = [...document.querySelectorAll("#page h2[id], #page h3[id]")];
-      const menu = ["关于我", "站点缘起", "这里写什么", "联系方式"];
-      const nav = document.createElement("nav");
-      nav.className = "card-widget about-toc";
-      nav.setAttribute("aria-label", "本页目录");
-      const title = document.createElement("p");
-      title.className = "about-toc-title";
-      title.textContent = "本页目录";
-      nav.append(title);
-      for (const label of menu) {
-        const heading = headings.find(node => node.textContent.includes(label));
-        if (!heading) continue;
-        const link = document.createElement("a");
-        link.href = "#" + encodeURIComponent(heading.id);
-        link.textContent = label;
-        nav.append(link);
-      }
-      if (nav.querySelector("a")) sidebar.replaceChildren(nav);
-    }
     return;
   }
   const articleIndex = ["archives", "categories", "tags"].includes(section);
