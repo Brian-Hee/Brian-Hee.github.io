@@ -440,3 +440,124 @@ body.page-sentences #post > * {
     padding-top: 16px;
   }
 }
+
+/* The homepage keeps its wallpaper and lets the image set its mobile height. */
+#page-header.full_page #scroll-down {
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 5px #000;
+}
+#page-header.full_page #scroll-down::before {
+  display: block;
+  content: "查看文章";
+  font-size: 13px;
+}
+#page-header.full_page #scroll-down .scroll-down-effects {
+  line-height: 1;
+}
+#body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .home-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+#body-wrap:has(#page-header.soulburg-home-banner) .home-filter-bar a {
+  padding: 4px 13px;
+  border: 1px solid var(--btn-bg);
+  border-radius: 20px;
+  background: var(--card-bg);
+  color: var(--font-color);
+}
+#body-wrap:has(#page-header.soulburg-home-banner) .home-filter-bar a[aria-current],
+#body-wrap:has(#page-header.soulburg-home-banner) .home-filter-bar a:hover {
+  background: var(--btn-bg);
+  color: #fff;
+}
+#body-wrap:has(#page-header.soulburg-home-banner) #aside-content .home-intro-announcement {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--light-grey);
+}
+#body-wrap:has(#page-header.soulburg-home-banner) #aside-content .home-intro-announcement p {
+  margin: 6px 0;
+}
+#body-wrap:has(#page-header.soulburg-home-banner) #aside-content .home-intro-announcement img {
+  max-width: 84px;
+}
+
+#page-header:not(.full_page):not(.not-top-img):is(.not-home-page, .post-bg)::before {
+  background: linear-gradient(180deg, rgba(9, 17, 35, .20), rgba(9, 17, 35, .56));
+}
+#page-header.not-home-page:not(.not-top-img) #site-title,
+#page-header.post-bg:not(.not-top-img) #post-info .post-title {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(9, 17, 35, .6);
+}
+#page-header.post-bg:not(.not-top-img) #post-info {
+  padding-inline: max(22px, calc((100% - 1170px) / 2));
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  #page-header.full_page.soulburg-home-banner {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: var(--soulburg-wallpaper-ratio, 16 / 9);
+    background-size: contain;
+    background-position: center top;
+    background-attachment: scroll;
+  }
+  #page-header.full_page.soulburg-home-banner #site-info {
+    top: max(62px, 40%);
+    width: 100%;
+    padding-inline: 18px;
+  }
+  #page-header.full_page.soulburg-home-banner #site-title {
+    font-size: clamp(1.16rem, 5vw, 1.55rem);
+  }
+  #page-header.full_page.soulburg-home-banner #site-subtitle {
+    font-size: clamp(.74rem, 3.3vw, .93rem);
+    line-height: 1.45;
+  }
+  #page-header.full_page.soulburg-home-banner #scroll-down {
+    display: none;
+  }
+  #body-wrap:has(#page-header.soulburg-home-banner) #content-inner.layout {
+    padding-top: 13px;
+  }
+  #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .home-filter-bar {
+    margin-bottom: 12px;
+  }
+  #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .recent-post-item {
+    height: auto !important;
+  }
+  #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .recent-post-item .recent-post-info {
+    padding: 13px 16px 16px;
+  }
+  #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .recent-post-item .article-title,
+  #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .recent-post-item .content {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+  }
+  #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts .recent-post-item .article-title {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  #body-wrap:has(#page-header.soulburg-home-banner) #aside-content :is(.card-recent-post, .card-tags, .card-archives, .card-webinfo) {
+    display: none !important;
+  }
+  #page-header.post-bg:not(.not-top-img) #post-info {
+    padding-inline: 16px;
+  }
+}
+#aside-content .home-featured-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#aside-content .home-featured-list li + li {
+  margin-top: 8px;
+}
