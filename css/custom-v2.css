@@ -720,3 +720,75 @@ body.page-sentences #post > * {
 @media (max-width: 540px) {
   .section-about #page .about-contact { grid-template-columns: 1fr; padding: 14px; }
 }
+
+/* The archive scrolls as one document, with a separate surface for each month. */
+#archive:has(.archive-stream) {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.archive-stream { display: grid; gap: 20px; }
+.archive-stream :is(.archive-stream-intro, .archive-month) {
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--card-bg);
+  background: color-mix(in srgb, var(--card-bg) 94%, transparent);
+}
+.archive-month { scroll-margin-top: 72px; }
+.archive-stream h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--text-highlight-color);
+}
+.archive-stream-intro p { margin: 0 0 9px; }
+.archive-months, #page .toolbox-jumps {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.archive-months a, #page .toolbox-jumps a, #page .section-tag-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  min-height: 36px;
+  border: 1px solid var(--light-grey);
+  border-radius: 20px;
+  color: var(--font-color);
+  background: var(--card-bg);
+  cursor: pointer;
+}
+.archive-months a:hover, #page .toolbox-jumps a:hover, #page .section-tag-toggle:hover {
+  background: #3156ae;
+  color: #fff;
+}
+.archive-month-posts { padding: 0; margin: 8px 0 0; list-style: none; }
+.archive-month-posts li {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 9px;
+  align-items: baseline;
+  padding-block: 10px;
+}
+.archive-month-posts li + li { border-top: 1px solid var(--light-grey); }
+.archive-month-posts time { font-size: 13px; font-variant-numeric: tabular-nums; }
+.archive-month-posts a { color: var(--text-highlight-color); overflow-wrap: anywhere; line-height: 1.55; }
+.archive-month-posts a:hover { text-decoration: underline; }
+
+#page .section-tag-count { margin-inline-start: 7px; opacity: .75; font-variant-numeric: tabular-nums; }
+#page .section-tag-toggle { margin-top: 14px; }
+#page .section-tag-toggle[hidden] { display: none; }
+#page .toolbox-group { margin-top: 26px; scroll-margin-top: 72px; }
+#page .toolbox-group .fav-grid { margin: 12px 0 0; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); }
+#page .toolbox-group .fav-card { min-width: 0; }
+#page .toolbox-group .fav-cover { height: 88px; }
+#page .toolbox-group .fav-body p { color: var(--font-color); }
+
+@media (max-width: 768px) {
+  .archive-stream { gap: 14px; }
+  .archive-stream :is(.archive-stream-intro, .archive-month) { padding: 14px 13px; }
+  .archive-month-posts li { grid-template-columns: 43px minmax(0, 1fr); gap: 6px; }
+  #page .toolbox-group .fav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #page .toolbox-group .fav-cover { height: 72px; font-size: 28px; }
+  #page .toolbox-group .fav-body { padding: 8px 7px 12px; }
+}

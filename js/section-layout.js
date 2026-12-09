@@ -51,18 +51,31 @@
     const links = [...tags.querySelectorAll("a")];
     const { form, input } = filterField("搜索标签", "输入标签名称");
     const count = element("p", "section-count");
+    const button = element("button", "section-tag-toggle");
+    button.type = "button";
     count.setAttribute("role", "status");
+    tags.id ||= "section-tags";
+    button.setAttribute("aria-controls", tags.id);
+    const secondary = links.filter(link => link.dataset.tagSecondary === "true").length;
+    let expanded = false;
     function renderTags() {
       const term = input.value.trim().toLocaleLowerCase();
       let matches = 0;
       for (const link of links) {
-        link.hidden = !link.textContent.toLocaleLowerCase().includes(term);
+        const name = (link.dataset.tagName || link.textContent).toLocaleLowerCase();
+        link.hidden = term ? !name.includes(term) : !expanded && link.dataset.tagSecondary === "true";
         if (!link.hidden) matches++;
       }
-      count.textContent = matches ? matches + " 个标签" : "没有匹配的标签";
+      count.textContent = term ? (matches ? "找到 " + matches + " 个标签" : "没有匹配的标签")
+        : "显示 " + matches + " / " + links.length + " 个标签";
+      button.hidden = Boolean(term) || !secondary;
+      button.textContent = expanded ? "收起低频标签" : "显示其余 " + secondary + " 个标签";
+      button.setAttribute("aria-expanded", String(expanded));
     }
     tags.before(form, count);
+    tags.after(button);
     input.addEventListener("input", renderTags);
+    button.addEventListener("click", () => { expanded = !expanded; renderTags(); });
     renderTags();
   }
 
