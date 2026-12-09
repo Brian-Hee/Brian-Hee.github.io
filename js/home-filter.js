@@ -2,19 +2,6 @@
   const header = document.querySelector('header.soulburg-home-banner');
   if (!header) return;
 
-  const scroll = header.querySelector('#scroll-down');
-  if (scroll) {
-    scroll.setAttribute('role', 'button');
-    scroll.setAttribute('tabindex', '0');
-    scroll.setAttribute('aria-label', '查看文章');
-    scroll.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        scroll.click();
-      }
-    });
-  }
-
   const mobile = matchMedia('(max-width: 768px)');
   let wallpaper;
   function updateWallpaperRatio() {
