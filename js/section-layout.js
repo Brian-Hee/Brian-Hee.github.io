@@ -72,7 +72,9 @@
       button.textContent = expanded ? "收起低频标签" : "显示其余 " + secondary + " 个标签";
       button.setAttribute("aria-expanded", String(expanded));
     }
-    tags.before(form, count);
+    const controls = element("div", "tag-index-controls");
+    controls.append(form, count);
+    tags.before(controls);
     tags.after(button);
     input.addEventListener("input", renderTags);
     button.addEventListener("click", () => { expanded = !expanded; renderTags(); });
