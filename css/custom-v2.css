@@ -689,3 +689,38 @@ body.page-sentences #post > * {
 
 #wallpaperMore { display: block; margin: 18px auto 0; }
 #wallpaperMore[hidden] { display: none; }
+
+/* About page reading layout and contact links. */
+.section-about #page :is(h2, h3)[id] { scroll-margin-top: 76px; }
+.section-about #page .about-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(164px, auto);
+  gap: 18px;
+  align-items: center;
+  border: 1px solid var(--light-grey);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+  background: var(--card-bg);
+}
+.section-about .about-contact-links { display: grid; gap: 6px; min-width: 0; }
+.section-about .about-contact-links a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--font-color);
+  overflow-wrap: anywhere;
+}
+.section-about .about-contact-links a:hover { background: var(--light-grey); }
+.section-about #page .about-wechat { margin: 0; text-align: center; }
+.section-about #page .about-wechat a { display: inline-block; }
+.section-about #page .about-wechat img { display: block; width: 144px; height: auto; margin: 0 auto; border-radius: 8px; }
+.section-about #page .about-wechat p { margin: 2px 0 0; font-size: 13px; }
+.section-about .about-toc { position: sticky; top: 72px; }
+.section-about .about-toc-title { margin: 0 0 8px; font-weight: 650; }
+.section-about .about-toc a { display: block; padding: 5px 0; color: var(--font-color); }
+.section-about .about-toc a:hover { color: var(--text-highlight-color); }
+
+@media (max-width: 540px) {
+  .section-about #page .about-contact { grid-template-columns: 1fr; padding: 14px; }
+}
