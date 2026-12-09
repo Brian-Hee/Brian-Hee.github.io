@@ -262,7 +262,7 @@ body.page-sentences #content-inner :is(#page, #post) {
 
 /* These indexes already expose categories and tags, so keep the sidebar short. */
 @media (max-width: 768px) {
-  #body-wrap:has(#page :is(.category-index, .tag-index)) #aside-content { display: none !important; }
+  body.section-article-index #aside-content { display: none !important; }
 }
 
 /* Button feedback across the public site. Links in prose keep their text styling. */
@@ -341,3 +341,35 @@ body.page-sentences #content-inner :is(#page, #post) {
 .post-reading-path [aria-current="step"] { font-weight: 650; color: var(--sb-muted); }
 #page .secondary-collections { text-align: center; color: var(--sb-muted); }
 #page .hot-refresh { margin: .5rem 0; color: var(--sb-muted); font-size: .85rem; }
+
+#aside-content .sidebar-featured-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .65rem;
+}
+#aside-content .sidebar-featured-tags a {
+  padding: .15rem .2rem;
+  border-radius: 4px;
+  color: var(--sb-muted);
+  font-size: .9rem;
+  text-decoration: none;
+}
+#aside-content .sidebar-featured-tags a[data-emphasis="medium"] { font-weight: 550; }
+#aside-content .sidebar-featured-tags a[data-emphasis="strong"] {
+  color: var(--sb-ink);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+#aside-content .sidebar-featured-tags a:is(:hover, :focus-visible) {
+  color: #fff;
+  background: #202020;
+}
+#aside-content .sidebar-all-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin-top: .45rem;
+  font-size: .84rem;
+  color: var(--sb-focus);
+}
