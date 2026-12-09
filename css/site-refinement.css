@@ -131,3 +131,140 @@ body.page-sentences #content-inner :is(#page, #post) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Category and tag indexes share a quiet, inset reading column. */
+#page :is(.category-index, .tag-index) { max-width: 700px; margin-inline: auto; }
+#page .category-index {
+  display: grid;
+}
+#page .category-index-card {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 80px;
+  padding: 12px 10px;
+  color: var(--sb-ink);
+  border-radius: 5px;
+}
+#page .category-index-card + .category-index-card {
+  border-top: 1px solid var(--sb-line);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+#page .category-index-card > i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--sb-accent);
+  background: color-mix(in srgb, var(--sb-accent) 9%, transparent);
+  font-size: 15px;
+}
+#page .category-index-copy { min-width: 0; }
+#page .category-index-copy h2 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: inherit;
+}
+#page .category-index-copy p {
+  margin: 4px 0 0;
+  color: var(--sb-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+#page .category-index-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sb-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#page .category-index-count::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 3px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+#page .tag-index-groups { display: grid; }
+#page .tag-index-group {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 11px 0;
+}
+#page .tag-index-group[hidden] { display: none; }
+#page .tag-index-group + .tag-index-group { border-top: 1px solid var(--sb-line); }
+#page .tag-index-group > h2 {
+  margin: 0;
+  color: var(--sb-ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.section-article-index #page .tag-index-group .tag-cloud-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 5px;
+}
+.section-article-index #page .tag-index-group .tag-cloud-list a {
+  min-height: 35px;
+  justify-content: flex-start;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.section-article-index #page .tag-index-group .section-tag-count {
+  min-width: auto;
+  margin-inline-start: 0;
+  background: none;
+  color: var(--sb-muted);
+}
+#page .category-index-card:is(:hover, :focus-visible),
+.section-article-index #page .tag-index-group .tag-cloud-list a:is(:hover, :focus-visible) {
+  color: #fff !important;
+  background: #202020 !important;
+  box-shadow: none;
+  transform: none;
+  text-decoration: none;
+}
+#page .category-index-card:is(:hover, :focus-visible) :is(.category-index-copy p, .category-index-count),
+.section-article-index #page .tag-index-group .tag-cloud-list a:is(:hover, :focus-visible) .section-tag-count {
+  color: #ededed;
+  background: none;
+}
+#page .category-index-card:is(:hover, :focus-visible) > i {
+  color: #fff;
+  background: rgb(255 255 255 / 14%);
+}
+#page .category-index-card:focus-visible,
+.section-article-index #page .tag-index-group .tag-cloud-list a:focus-visible {
+  outline: 2px solid var(--sb-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  #page .category-index-card { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 9px; min-height: 75px; padding-inline: 4px; }
+  #page .category-index-card > i { width: 30px; font-size: 13px; }
+  #page .category-index-count { gap: 5px; }
+  #page .tag-index-group { grid-template-columns: 1fr; gap: 4px; }
+  .section-article-index #page .tag-index-group .tag-cloud-list a { padding-inline: 4px 8px; }
+}
+
+/* These indexes already expose categories and tags, so keep the sidebar short. */
+#body-wrap:has(#page :is(.category-index, .tag-index)) #aside-content .card-widget:not(.card-announcement),
+#body-wrap:has(#page :is(.category-index, .tag-index)) #aside-content .sticky_layout {
+  display: none !important;
+}
+@media (max-width: 768px) {
+  #body-wrap:has(#page :is(.category-index, .tag-index)) #aside-content { display: none !important; }
+}

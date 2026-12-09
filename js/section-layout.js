@@ -46,9 +46,10 @@
     }
   }
 
-  const tags = entry?.querySelector(".tag-cloud-list");
+  const tags = entry?.querySelector(".tag-index-groups");
   if (tags) {
-    const links = [...tags.querySelectorAll("a")];
+    const links = [...tags.querySelectorAll("a[data-tag-name]")];
+    const groups = [...tags.querySelectorAll(".tag-index-group")];
     const { form, input } = filterField("搜索标签", "输入标签名称");
     const count = element("p", "section-count");
     const button = element("button", "section-tag-toggle");
@@ -66,6 +67,7 @@
         link.hidden = term ? !name.includes(term) : !expanded && link.dataset.tagSecondary === "true";
         if (!link.hidden) matches++;
       }
+      for (const group of groups) group.hidden = !group.querySelector("a:not([hidden])");
       count.textContent = term ? (matches ? "找到 " + matches + " 个标签" : "没有匹配的标签")
         : "显示 " + matches + " / " + links.length + " 个标签";
       button.hidden = Boolean(term) || !secondary;
