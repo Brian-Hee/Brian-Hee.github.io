@@ -580,3 +580,112 @@ body.page-sentences #post > * {
 #aside-content .home-featured-list li + li {
   margin-top: 8px;
 }
+
+/* Shared layouts for article indexes, collections and tools. */
+.section-reviewed #footer .footer-other { padding-block: 18px; }
+.section-reviewed #page .section-filter { display: grid; gap: 5px; margin: 0 0 12px; font-weight: 600; }
+.section-filter-input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--light-grey);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--font-color);
+  padding: 6px 12px;
+}
+.section-reviewed #page .section-count { margin: 6px 0 15px; font-size: 13px; }
+.section-reviewed #page .section-jump,
+.section-article-index #page .tag-cloud-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-align: left;
+}
+.section-reviewed #page :is(.section-jump, .tag-cloud-list) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 2px 12px;
+  border-radius: 18px;
+  border: 1px solid var(--light-grey);
+  background: var(--card-bg);
+  color: var(--font-color) !important;
+  font-size: 14px !important;
+  margin: 0;
+}
+.section-reviewed #page :is(.section-jump, .tag-cloud-list) a:hover {
+  color: #fff !important;
+  border-color: #3156ae;
+  background: #3156ae;
+}
+.section-reviewed #page :is(.tag-cloud-list a, .nav-card, .nav-grid, h2, h3)[hidden] { display: none !important; }
+.section-directory #page :is(h2, h3)[id] { scroll-margin-top: 75px; }
+.section-article-index .section-archive-month {
+  font-size: 16px;
+  font-weight: 650;
+  margin: 15px 0 8px 10px;
+}
+.section-article-index #page .category-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 45px;
+  gap: 10px;
+  border-bottom: 1px solid var(--light-grey);
+}
+.section-article-index #page .category-list-link { flex: 1; }
+.section-article-index #page .category-list-count {
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: auto;
+}
+.section-reviewed #page .section-ended { margin-top: 20px; }
+.section-reviewed #page .section-ended summary { cursor: pointer; font-weight: 600; }
+.section-ended-label { color: var(--font-color); opacity: .8; font-size: 14px; }
+
+@media (max-width: 768px) {
+  .section-reviewed #footer .footer-other { padding-block: 10px; }
+  .section-reviewed:not(.section-article-index) #aside-content { display: none !important; }
+  .section-article-index #aside-content .card-widget:not(.card-categories) { display: none !important; }
+  .section-article-index #aside-content .sticky_layout:empty { display: none; }
+  .section-article-index #recent-posts .recent-post-item { height: auto !important; }
+  .section-article-index #recent-posts .recent-post-item .post_cover {
+    flex: none;
+    height: clamp(150px, 46vw, 190px) !important;
+  }
+  .section-article-index #recent-posts .recent-post-item .recent-post-info {
+    padding: 13px 16px 16px;
+  }
+  .section-article-index #recent-posts .recent-post-item :is(.article-title, .content) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+  }
+  .section-article-index #archive .article-sort { margin-inline-start: 4px; padding-inline-start: 13px; }
+  .section-article-index #archive .article-sort-item-img { width: 67px; height: 47px; }
+  .section-shelf #page :is(.fav-grid, .tools-grid) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .section-shelf #page :is(.fav-card, .tool-card-link, .tool-card) { min-width: 0; height: auto; }
+  .section-shelf #page :is(.fav-img, .fav-cover, .tool-card-icon) { max-width: 100%; }
+  .section-shelf #page :is(.fav-title, .tool-title) { overflow-wrap: anywhere; }
+  .section-reviewed #page .ex-row { gap: 8px; padding: 10px; min-width: 0; }
+  .section-reviewed #page .ex-flag { margin-right: 0 !important; }
+  .section-reviewed #page .ex-input-wrap { flex: 1 1 0; min-width: 0; }
+  .section-reviewed #page .ex-input { width: 100%; min-width: 0; }
+  .section-reviewed #page .wallpage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .section-reviewed #page .wp-card { aspect-ratio: 1.62; }
+  .section-reviewed #page .wp-card-overlay { padding: 6px; }
+  .section-reviewed #page .wp-card-meta { gap: 3px; }
+  .section-reviewed #page .wp-card-title { font-size: 12px; }
+  .section-reviewed #page .wp-card-tag { display: none; }
+}
+
+#wallpaperMore { display: block; margin: 18px auto 0; }
+#wallpaperMore[hidden] { display: none; }
