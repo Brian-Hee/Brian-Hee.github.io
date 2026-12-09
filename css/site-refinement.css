@@ -1,0 +1,133 @@
+/* Shared reading and browsing surfaces for Soulburg. */
+:root {
+  --sb-paper: #faf9f7;
+  --sb-card: #fff;
+  --sb-ink: #252a32;
+  --sb-muted: #566171;
+  --sb-line: rgba(37, 52, 72, .14);
+  --sb-accent: #263b53;
+  --sb-on-accent: #fff;
+  --sb-focus: #3466a1;
+  --sb-radius: 14px;
+  --sb-shadow: 0 2px 10px rgba(12, 22, 40, .10);
+  --sb-card-gap: 15px;
+}
+[data-theme="dark"] {
+  --sb-paper: #20242b;
+  --sb-card: #282e37;
+  --sb-ink: #f0f1f3;
+  --sb-muted: #bec7d1;
+  --sb-line: rgba(225, 234, 243, .18);
+  --sb-accent: #e1e9f2;
+  --sb-on-accent: #202a36;
+  --sb-focus: #b5cce8;
+  --sb-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+}
+
+#content-inner :is(#page, #post, #archive, #category, #tag, #recent-posts .recent-post-item, .card-widget) {
+  border-radius: var(--sb-radius) !important;
+  box-shadow: var(--sb-shadow) !important;
+  background: var(--sb-paper) !important;
+  color: var(--sb-ink);
+}
+#content-inner #archive:has(.archive-stream),
+body.page-sentences #content-inner :is(#page, #post) {
+  box-shadow: none !important;
+  background: transparent !important;
+}
+#content-inner :is(.recent-post-item, .card-widget) {
+  margin-bottom: var(--sb-card-gap) !important;
+}
+#content-inner :is(.recent-post-item, .article-sort-item, .post-card):hover {
+  transform: none !important;
+  box-shadow: var(--sb-shadow) !important;
+}
+#content-inner :is(.recent-post-item, .article-sort-item):hover img { transform: none; }
+
+#content-inner #page > .container { color: var(--sb-ink); }
+#content-inner #page :is(.article-entry, .container) > :is(h2, h3) {
+  line-height: 1.45;
+  scroll-margin-top: 76px;
+}
+#content-inner #page :is(.article-entry, .container) > h2 {
+  margin-block: 1.25em .45em;
+  font-size: clamp(18px, 2vw, 23px);
+}
+#content-inner #page :is(.article-entry, .container) > h3 {
+  margin-block: 1em .38em;
+  font-size: 17px;
+}
+#content-inner #aside-content .card-widget .item-headline {
+  color: var(--sb-ink);
+  font-weight: 650;
+}
+#content-inner .recent-post-item .recent-post-info :is(.content, .article-meta-wrap),
+#content-inner .archive-volume-copy time { color: var(--sb-muted); }
+#content-inner #post .post-content {
+  max-width: 760px;
+  margin-inline: auto;
+  background: transparent !important;
+  color: var(--sb-ink) !important;
+}
+#content-inner #post :is(.article-meta, .relatedPosts, #post-comment) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#content-inner #page :is(.fav-card, .tool-card-link, .nav-card, .fuli-card, .cs-card, .fs-card, .flink-list-item) {
+  min-width: 0;
+  color: var(--sb-ink);
+  background: var(--sb-card) !important;
+  border-color: var(--sb-line) !important;
+  border-radius: 11px;
+  box-shadow: none !important;
+}
+#content-inner #page a:is(.fav-card, .tool-card-link, .nav-card, .flink-list-item):hover {
+  transform: none !important;
+  border-color: var(--sb-muted) !important;
+}
+#content-inner #page :is(.fav-body p, .nav-card-info p, .fuli-card-desc) { color: var(--sb-muted) !important; }
+#content-inner #page :is(.fav-grid, .tools-grid, .nav-grid) { gap: 12px; }
+#content-inner #page :is(.wp-filter-btn, .hot-tab, .fuli-filter-btn, .cs-tab, .fs-tab, .section-tag-toggle),
+#content-inner #recent-posts .home-filter-bar a {
+  min-height: 35px;
+  border: 1px solid var(--sb-line);
+  border-radius: 24px;
+  color: var(--sb-ink);
+  background: var(--sb-card);
+  box-shadow: none;
+}
+#content-inner #page :is(.wp-filter-btn, .hot-tab, .fuli-filter-btn, .cs-tab, .fs-tab).active,
+#content-inner #recent-posts .home-filter-bar a[aria-current] {
+  border-color: var(--sb-accent);
+  background: var(--sb-accent);
+  color: var(--sb-on-accent);
+}
+#content-inner #page :is(.wp-filter-btn, .hot-tab, .fuli-filter-btn, .cs-tab, .fs-tab):hover {
+  transform: none;
+  border-color: var(--sb-muted);
+}
+#content-inner :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--sb-focus);
+  outline-offset: 3px;
+}
+#content-inner #pagination .page-number.current {
+  background: var(--sb-accent) !important;
+  color: var(--sb-on-accent) !important;
+}
+#footer .footer-other { padding-block: 18px; }
+
+@media (max-width: 768px) {
+  :root { --sb-radius: 12px; --sb-card-gap: 12px; }
+  #content-inner.layout { padding-inline: 10px; }
+  #content-inner #post { padding-inline: 14px !important; }
+  #content-inner #post .post-content { padding-inline: 0 !important; }
+  #content-inner #page :is(.fav-grid, .tools-grid, .nav-grid) { gap: 10px; }
+  #footer .footer-other { padding-block: 10px; }
+}
+
+@media (max-width: 360px) {
+  #content-inner #page :is(.nav-grid, .sentence-grid:not([data-swimming])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
