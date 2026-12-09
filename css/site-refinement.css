@@ -261,10 +261,6 @@ body.page-sentences #content-inner :is(#page, #post) {
 }
 
 /* These indexes already expose categories and tags, so keep the sidebar short. */
-#body-wrap:has(#page :is(.category-index, .tag-index)) #aside-content .card-widget:not(.card-announcement),
-#body-wrap:has(#page :is(.category-index, .tag-index)) #aside-content .sticky_layout {
-  display: none !important;
-}
 @media (max-width: 768px) {
   #body-wrap:has(#page :is(.category-index, .tag-index)) #aside-content { display: none !important; }
 }
