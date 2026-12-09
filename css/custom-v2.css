@@ -456,21 +456,21 @@ body.page-sentences #post > * {
   min-width: 94px;
   min-height: 40px;
   padding: 4px 16px;
-  border: 1px solid rgba(255, 255, 255, .72);
+  border: 1px solid rgba(255, 255, 255, .68);
   border-radius: 100px;
-  background: rgba(15, 26, 45, .76);
+  background: transparent;
   color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
   font-size: 15px;
   font-weight: 650;
   line-height: 1.3;
 }
-#page-header .home-hero-action.is-primary {
-  border-color: #f4f0e7;
-  background: #f4f0e7;
-  color: #18243a;
+#page-header .home-hero-action:is(:hover, :focus-visible, :active) {
+  border-color: #fff;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
 }
-#page-header .home-hero-action:hover { box-shadow: 0 0 0 2px rgba(255, 255, 255, .6); }
-#page-header .home-hero-action:focus-visible { outline: 2px solid #ffe199; outline-offset: 3px; }
+#page-header .home-hero-action:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 #body-wrap:has(#page-header.soulburg-home-banner) #recent-posts { scroll-margin-top: 70px; }
 #body-wrap:has(#page-header.soulburg-home-banner) #content-inner.layout {
   padding-top: 24px;
