@@ -973,3 +973,10 @@ body.page-sentences #post > * {
   .section-article-index #page .tag-index-controls .section-filter { min-width: min(190px, 100%); }
   .section-article-index #page .tag-index-controls .section-count { margin-bottom: 0; }
 }
+
+/* Separate the overview from frequently used dropdown destinations. */
+:is(#nav, #sidebar-menus) .menus_item_child > li:last-child:has(a:is([href="/#recent-posts"], [href="/favorites/"], [href="/toolbox/"])) {
+  margin-top: 3px;
+  padding-top: 3px;
+  border-top: 1px solid rgba(159, 126, 66, .28);
+}
