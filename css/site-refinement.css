@@ -411,3 +411,60 @@ body.page-sentences #content-inner :is(#page, #post) {
     transition: none;
   }
 }
+
+#page .trade-workbench {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  padding: .7rem;
+  border: 1px solid var(--sb-line);
+  border-radius: 14px;
+  background: var(--sb-card);
+}
+#page .trade-workbench a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem;
+  border-radius: 8px;
+  color: var(--sb-ink);
+}
+#page .trade-workbench a:is(:hover, :focus-visible) {
+  background: #202020;
+  color: #fff;
+  text-decoration: none;
+}
+#page .trade-workbench small { display: block; font-size: .76rem; opacity: .8; }
+#page .trade-guides { margin-top: .65rem; padding-inline: .35rem; }
+#page .trade-guides summary { cursor: pointer; }
+#page .trade-guides ul { margin-block: .3rem; }
+#page .navigation-filter { margin-bottom: .75rem; }
+#page .navigation-filter label { display: block; font-weight: 650; }
+#page .navigation-filter input {
+  width: 100%;
+  padding: .55rem .75rem;
+  border: 1px solid var(--sb-line);
+  border-radius: 8px;
+  background: var(--sb-card);
+  color: var(--sb-ink);
+}
+#page .navigation-filter-footer { display: flex; justify-content: space-between; margin-top: .3rem; color: var(--sb-muted); }
+#page .nav-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  position: static;
+  width: auto;
+  padding: .25rem 0;
+  box-shadow: none;
+  background: transparent;
+  margin-bottom: 1rem;
+}
+#page .nav-sidebar a { padding: .25rem .55rem; color: var(--sb-ink); }
+#page :is(.nav-item,.nav-section,.fun-featured)[hidden] { display: none !important; }
+#page .fun-featured { margin-block: .8rem 1.1rem; }
+#page .fun-sidebar { display: none; }
+@media (max-width: 780px) {
+  #page .trade-workbench { grid-template-columns: 1fr; }
+}

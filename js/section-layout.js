@@ -83,6 +83,37 @@
     renderTags();
   }
 
+  if (section === "nav" && entry) {
+    const input = entry.querySelector("#navDirectorySearch");
+    const count = entry.querySelector("#navDirectoryStatus");
+    const sections = [...entry.querySelectorAll(".nav-main .nav-section")];
+    if (input && count) {
+      const groups = sections.map(group => ({ group, links: [...group.querySelectorAll("a.nav-item[href]")] })).filter(x => x.links.length);
+      function filterNavigation() {
+        const query = input.value.trim().toLocaleLowerCase();
+        let total = 0;
+        for (const { group, links } of groups) {
+          let matches = 0;
+          for (const link of links) {
+            link.hidden = !(link.textContent + " " + link.hostname).toLocaleLowerCase().includes(query);
+            if (!link.hidden) matches++;
+          }
+          group.hidden = matches === 0;
+          total += matches;
+        }
+        count.textContent = total ? "显示 " + total + " 个网站" : "没有匹配的网站";
+      }
+      input.addEventListener("input", filterNavigation);
+      for (const link of entry.querySelectorAll(".nav-sidebar a")) link.addEventListener("click", () => {
+        if (input.value) {
+          input.value = "";
+          filterNavigation();
+        }
+      });
+      filterNavigation();
+    }
+  }
+
   if (section === "fun" && entry) {
     const cards = [...entry.querySelectorAll("a.nav-card")];
     const { form, input } = filterField("搜索有趣网站", "输入名称或关键词");
@@ -103,9 +134,19 @@
       jumps.append(link);
     }
     const panel = cards[0]?.closest(".container") ?? entry;
-    panel.prepend(form, jumps, count);
+    const curatedNames = ["Window Swap", "Radio Garden", "故宫全景漫游", "小镇建筑师Townscaper", "Emoji Kitchen合成", "在线堆沙画", "手鼓猫", "在线弹钢琴", "AutoDraw", "Squoosh", "draw.io流程图", "TinyPNG"];
+    const curated = element("section", "fun-featured");
+    curated.append(element("h2", "", "值得逛"));
+    const curatedGrid = element("div", "nav-grid");
+    for (const name of curatedNames) {
+      const card = cards.find(candidate => candidate.querySelector("h3")?.textContent.trim() === name);
+      if (card) curatedGrid.append(card.cloneNode(true));
+    }
+    curated.append(curatedGrid);
+    panel.prepend(form, curated, jumps, count);
     function renderSites() {
       const term = input.value.trim().toLocaleLowerCase();
+      curated.hidden = Boolean(term) || !curatedGrid.childElementCount;
       let matches = 0;
       for (const card of cards) {
         card.hidden = !card.textContent.toLocaleLowerCase().includes(term);
@@ -146,3 +187,4 @@
     }
   }
 })();
+
