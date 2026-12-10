@@ -468,3 +468,172 @@ body.page-sentences #content-inner :is(#page, #post) {
 @media (max-width: 780px) {
   #page .trade-workbench { grid-template-columns: 1fr; }
 }
+
+.section-amazon-directory.amazon-focus-mode :is(#page-header, #aside-content, #footer) { display: none !important; }
+.section-amazon-directory.amazon-focus-mode #page { width: 100%; max-width: 1100px; margin-inline: auto; }
+.section-amazon-directory #page :is(.amazon-directory-actions, .navigation-filter-footer) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+}
+#page .amazon-directory-actions button {
+  padding: .15rem .45rem;
+  border: 1px solid var(--sb-line);
+  border-radius: 5px;
+  background: var(--sb-card);
+  color: var(--sb-ink);
+}
+.section-amazon-directory #page :is(.nav-main .nav-grid, .amazon-quick-links .nav-grid) {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .4rem;
+}
+.section-amazon-directory #page .nav-section { margin-block: 0 1.35rem; scroll-margin-top: 88px; }
+.section-amazon-directory #page .nav-section-header { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .6rem; margin-block: 0 .4rem; }
+.section-amazon-directory #page .nav-section-header h3 { margin: 0; }
+.section-amazon-directory #page .nav-section-header .tags { display: flex; gap: .45rem; color: var(--sb-muted); font-size: .76rem; }
+.section-amazon-directory #page .amazon-quick-links { margin-block: 1rem; }
+.section-amazon-directory #page .amazon-quick-links h2 { margin-block: 0 .45rem; }
+.section-amazon-directory #page .amazon-quick-links[hidden],
+.section-amazon-directory #page .amazon-site-icon img[hidden] { display: none !important; }
+.section-amazon-directory #page :is(.nav-main, .amazon-quick-links) a.nav-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 52px;
+  gap: .4rem;
+  padding: .35rem .4rem;
+  border: 1px solid var(--sb-line);
+  border-radius: 9px;
+  background: var(--sb-card);
+  color: var(--sb-ink);
+  text-decoration: none;
+}
+.section-amazon-directory #page a.nav-item > .info { min-width: 0; overflow-wrap: anywhere; }
+.section-amazon-directory #page a.nav-item .name { font-size: .82rem; line-height: 1.3; font-weight: 650; }
+.section-amazon-directory #page a.nav-item .desc { margin-top: .12rem; font-size: .71rem; line-height: 1.35; color: var(--sb-muted); }
+.section-amazon-directory #page .amazon-site-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--sb-paper);
+  color: var(--sb-ink);
+  font-size: .76rem;
+}
+.section-amazon-directory #page .amazon-site-icon img {
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  margin: 0;
+  object-fit: contain;
+  background: var(--sb-paper);
+  border-radius: inherit;
+}
+.section-amazon-directory #page .amazon-card-arrow { opacity: .62; font-size: .82rem; }
+.section-amazon-directory #page :is(.nav-main, .amazon-quick-links) a.nav-item:is(:hover, :focus-visible) {
+  background: #202020;
+  color: #fff;
+}
+.section-amazon-directory #page a.nav-item:is(:hover, :focus-visible) .desc { color: #ededed; }
+.section-amazon-directory #page #sec-amazon .nav-grid { display: flex; flex-wrap: wrap; }
+.section-amazon-directory #page #sec-amazon a.nav-item {
+  min-height: 34px;
+  grid-template-columns: auto auto;
+  padding: .25rem .5rem;
+}
+.section-amazon-directory #page #sec-amazon :is(.amazon-site-icon, .desc) { display: none; }
+@media (max-width: 1270px) {
+  .section-amazon-directory #page :is(.nav-main .nav-grid, .amazon-quick-links .nav-grid) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .section-amazon-directory #page :is(.nav-main .nav-grid, .amazon-quick-links .nav-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+#page .amazon-market {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--sb-line);
+  border-radius: 8px;
+  background: var(--sb-card);
+}
+#page .amazon-market[hidden],
+#page .amazon-quick-links .amazon-market-front-label { display: none !important; }
+.section-amazon-directory #page #sec-amazon .amazon-market .nav-item {
+  grid-template-columns: auto auto;
+  gap: .35rem;
+  align-content: center;
+  border: 0;
+  border-radius: 7px 0 0 7px;
+}
+#page .amazon-market-front-label { font-size: .73rem; opacity: .78; }
+#page .amazon-market .amazon-card-arrow { display: none; }
+#page .amazon-market-back {
+  display: flex;
+  align-items: center;
+  padding: .2rem .55rem;
+  border-inline-start: 1px solid var(--sb-line);
+  border-radius: 0 7px 7px 0;
+  font-size: .76rem;
+  color: var(--sb-focus);
+}
+#page .amazon-market-back:is(:hover, :focus-visible) {
+  background: #202020;
+  color: #fff;
+  text-decoration: none;
+}
+
+.section-sticky-directory #page {
+  overflow: visible;
+}
+.section-sticky-directory #page :is(.nav-sidebar, .section-jump) {
+  display: flex !important;
+  position: sticky !important;
+  top: 62px !important;
+  left: auto !important;
+  z-index: 5;
+  flex-wrap: nowrap;
+  width: auto !important;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  gap: .35rem;
+  background: var(--sb-paper) !important;
+  padding: .35rem .4rem !important;
+  border-block: 1px solid var(--sb-line);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.section-sticky-directory #page :is(.nav-sidebar, .section-jump) a {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: .25rem .55rem;
+  white-space: nowrap;
+  border-radius: 5px;
+}
+.section-sticky-directory #page :is(.nav-sidebar, .section-jump) a:is(:hover, :focus-visible) {
+  background: #202020 !important;
+  border-color: #202020 !important;
+  color: #fff !important;
+}
+.section-sticky-directory #page :is(.nav-section, .nav-hero, #sec-top, h2[id], h3[id]) {
+  scroll-margin-top: 126px;
+}
+body.simple-mode.section-sticky-directory #page .nav-sidebar,
+body.amazon-focus-mode.section-sticky-directory #page .nav-sidebar {
+  top: 0 !important;
+}
+
+.section-sticky-directory #page :is(h2, h3)[id] {
+  scroll-margin-top: 126px !important;
+}

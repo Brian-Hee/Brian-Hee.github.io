@@ -17,6 +17,7 @@
   if (articleIndex) body.classList.add("section-article-index");
   if (shelves.includes(section) && parts.length === 1) body.classList.add("section-shelf");
   if (directories.includes(section)) body.classList.add("section-directory");
+  if (["amazon", "nav", "cross-border", "alibaba", "fun"].includes(section)) body.classList.add("section-sticky-directory");
   const entry = document.querySelector("#page > .article-entry, #page");
   const element = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -83,25 +84,80 @@
     renderTags();
   }
 
-  if (section === "nav" && entry) {
+  if (["nav", "amazon"].includes(section) && entry) {
     const input = entry.querySelector("#navDirectorySearch");
     const count = entry.querySelector("#navDirectoryStatus");
     const sections = [...entry.querySelectorAll(".nav-main .nav-section")];
+    const amazon = section === "amazon";
+    const quick = entry.querySelector(".amazon-quick-links");
+    if (amazon) {
+      body.classList.add("section-amazon-directory");
+      const cards = [...entry.querySelectorAll(".nav-main a.nav-item[href]")];
+      for (const card of cards) {
+        card.rel = "noopener noreferrer";
+        const icon = card.querySelector("img");
+        if (icon) {
+          const iconBox = element("span", "amazon-site-icon");
+          iconBox.setAttribute("aria-hidden", "true");
+          const fallback = element("span", "amazon-icon-fallback", [...(card.querySelector(".name")?.textContent.trim() || "网")][0]);
+          icon.before(iconBox);
+          icon.alt = "";
+          iconBox.append(fallback, icon);
+          const showFallback = () => { icon.hidden = true; };
+          icon.addEventListener("error", showFallback);
+          if (icon.complete && !icon.naturalWidth) showFallback();
+        }
+        const arrow = element("span", "amazon-card-arrow", "↗");
+        arrow.setAttribute("aria-hidden", "true");
+        if (card.origin !== location.origin) card.append(arrow);
+      }
+      if (quick) {
+        for (const name of ["领星ERP", "卖家精灵", "美国站", "DeepL翻译", "1688", "海关编码查询"]) {
+          const card = cards.find(link => link.querySelector(".name")?.textContent.trim() === name);
+          if (card) quick.querySelector(".nav-grid").append(card.cloneNode(true));
+        }
+        for (const icon of quick.querySelectorAll("img")) {
+          icon.addEventListener("error", () => { icon.hidden = true; });
+          if (icon.complete && !icon.naturalWidth) icon.hidden = true;
+        }
+      }
+      const mode = entry.querySelector("#amazonFocusMode");
+      if (mode) {
+        let focused = false;
+        try { focused = localStorage.getItem("amazon_simple_mode") === "1"; } catch {}
+        function updateMode() {
+          body.classList.toggle("amazon-focus-mode", focused);
+          mode.textContent = focused ? "退出简洁模式" : "简洁模式";
+          mode.setAttribute("aria-pressed", String(focused));
+        }
+        mode.addEventListener("click", () => {
+          focused = !focused;
+          try { localStorage.setItem("amazon_simple_mode", focused ? "1" : "0"); } catch {}
+          updateMode();
+        });
+        updateMode();
+      }
+    }
     if (input && count) {
       const groups = sections.map(group => ({ group, links: [...group.querySelectorAll("a.nav-item[href]")] })).filter(x => x.links.length);
       function filterNavigation() {
         const query = input.value.trim().toLocaleLowerCase();
+        if (quick) quick.hidden = Boolean(query) || !quick.querySelector(".nav-grid a");
         let total = 0;
         for (const { group, links } of groups) {
           let matches = 0;
           for (const link of links) {
-            link.hidden = !(link.textContent + " " + link.hostname).toLocaleLowerCase().includes(query);
-            if (!link.hidden) matches++;
+            const market = link.closest(".amazon-market");
+            const backLink = market?.querySelector(".amazon-market-back");
+            const terms = [market?.textContent ?? link.textContent, link.hostname, backLink?.hostname ?? ""];
+            const visible = terms.join(" ").toLocaleLowerCase().includes(query);
+            (market ?? link).hidden = !visible;
+            if (visible) matches++;
           }
           group.hidden = matches === 0;
           total += matches;
         }
-        count.textContent = total ? "显示 " + total + " 个网站" : "没有匹配的网站";
+        count.textContent = total ? "显示 " + total + (amazon ? " 项" : " 个网站") : "没有匹配的网站";
       }
       input.addEventListener("input", filterNavigation);
       for (const link of entry.querySelectorAll(".nav-sidebar a")) link.addEventListener("click", () => {
