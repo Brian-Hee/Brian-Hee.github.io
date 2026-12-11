@@ -118,7 +118,7 @@ html, body {
   transition: all 0.2s;
   margin-top: 20px;
 }
-.add-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
+.add-btn:is(:hover, :focus-visible) { background: #202020; border-color: #202020; color: #fff; }
 .celebrate { color: #4ecca3; animation: pulse 1s ease infinite; }
 @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 @media (max-width: 600px) {

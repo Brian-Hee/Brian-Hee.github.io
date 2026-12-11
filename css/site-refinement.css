@@ -639,13 +639,29 @@ body.amazon-focus-mode.section-sticky-directory #page .nav-sidebar {
 }
 
 
-#aside-content .card-categories a.card-category-list-link:is(:hover, :focus-visible) {
-  background: #202020 !important;
-  color: #fff !important;
+#aside-content :is(a.card-category-list-link, a.card-archive-list-link) {
+  transition-property: none;
 }
-#aside-content .card-categories a.card-category-list-link:is(:hover, :focus-visible) :is(.card-category-list-name, .card-category-list-count) {
-  color: #fff !important;
+#aside-content :is(a.card-category-list-link, a.card-archive-list-link):is(:hover, :focus-visible) {
+  padding-inline: 8px;
 }
+#aside-content :is(a.card-category-list-link, a.card-archive-list-link, .site-data a):is(:hover, :focus-visible),
+#content-inner :is(.navigation-filter-footer a, .amazon-directory-actions a, .hot-extra a, a.download-arrow, .trade-guides summary):is(:hover, :focus-visible) {
+  background: var(--sb-button-hover) !important;
+  border-color: var(--sb-button-hover) !important;
+  color: var(--sb-button-hover-text) !important;
+  text-decoration: none;
+}
+#aside-content :is(a.card-category-list-link, a.card-archive-list-link, .site-data a):is(:hover, :focus-visible)
+  :is(.card-category-list-name, .card-category-list-count, .card-archive-list-date, .card-archive-list-count, .headline, .length-num),
+#content-inner .hot-extra a:is(:hover, :focus-visible) :is(.e-name, .e-desc) {
+  color: var(--sb-button-hover-text) !important;
+}
+#content-inner :is(.navigation-filter-footer a, .amazon-directory-actions a, .trade-guides summary) {
+  padding: .18rem .35rem;
+  border-radius: 5px;
+}
+#content-inner .trade-guides summary { width: fit-content; }
 
 /* Linked cards and compact controls share the site's button feedback. */
 #content-inner #page a:is(.nav-card, .nav-item, .fav-card, .tool-card-link):is(:hover, :focus-visible),
@@ -668,4 +684,16 @@ body:is(.amazon-focus-mode, .simple-mode.section-sticky-directory) #page-header 
   width: 100%;
   visibility: hidden !important;
   pointer-events: none;
+}
+#aside-content #card-toc a.toc-link:is(:hover, :focus-visible),
+#pagination.pagination-post a.pagination-related:is(:hover, :focus-visible) {
+  background: var(--sb-button-hover) !important;
+  color: var(--sb-button-hover-text) !important;
+}
+#aside-content #card-toc a.toc-link:is(:hover, :focus-visible) :is(.toc-number, .toc-text),
+#pagination.pagination-post a.pagination-related:is(:hover, :focus-visible) :is(.info-item-1, .info-item-2) {
+  color: var(--sb-button-hover-text) !important;
+}
+#pagination.pagination-post a.pagination-related:is(:hover, :focus-visible) > .cover {
+  opacity: 0 !important;
 }
