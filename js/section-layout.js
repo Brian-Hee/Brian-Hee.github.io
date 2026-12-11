@@ -145,6 +145,7 @@
           focused = !focused;
           try { localStorage.setItem("amazon_simple_mode", focused ? "1" : "0"); } catch {}
           updateMode();
+          if (!focused) window.dispatchEvent(new Event('resize'));
         });
         updateMode();
       }

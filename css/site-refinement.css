@@ -469,7 +469,7 @@ body.page-sentences #content-inner :is(#page, #post) {
   #page .trade-workbench { grid-template-columns: 1fr; }
 }
 
-.section-amazon-directory.amazon-focus-mode :is(#page-header, #aside-content, #footer) { display: none !important; }
+.section-amazon-directory.amazon-focus-mode :is(#aside-content, #footer) { display: none !important; }
 .section-amazon-directory.amazon-focus-mode #page { width: 100%; max-width: 1100px; margin-inline: auto; }
 .section-amazon-directory #page :is(.amazon-directory-actions, .navigation-filter-footer) {
   display: flex;
@@ -659,4 +659,13 @@ body.amazon-focus-mode.section-sticky-directory #page .nav-sidebar {
 }
 #content-inner #page a:is(.nav-card, .nav-item, .fav-card, .tool-card-link):is(:hover, :focus-visible) :is(.name, .desc, .nav-card-info h3, .nav-card-info p, .fav-body h3, .fav-body p, .tool-card-title, .tool-card-desc) {
   color: var(--sb-button-hover-text) !important;
+}
+
+body:is(.amazon-focus-mode, .simple-mode.section-sticky-directory) #page-header {
+  display: block !important;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  visibility: hidden !important;
+  pointer-events: none;
 }
