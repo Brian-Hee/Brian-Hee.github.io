@@ -1,6 +1,7 @@
 // 壁纸数据文件
 // 后期加壁纸只需要在这里加一个对象
 window.WALLPAPERS = [
+  { title: "山间白云", description: "青山云海。", category: "风景", resolution: "2560×1440", colors: "青/白", url: "/img/gallery/cloud-mountains.webp", date: "2026-12-11" },
   // ===== 风景类 =====
   {
     title: "雪山小镇",
