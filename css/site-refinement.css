@@ -637,3 +637,26 @@ body.amazon-focus-mode.section-sticky-directory #page .nav-sidebar {
 .section-sticky-directory #page :is(h2, h3)[id] {
   scroll-margin-top: 126px !important;
 }
+
+
+#aside-content .card-categories a.card-category-list-link:is(:hover, :focus-visible) {
+  background: #202020 !important;
+  color: #fff !important;
+}
+#aside-content .card-categories a.card-category-list-link:is(:hover, :focus-visible) :is(.card-category-list-name, .card-category-list-count) {
+  color: #fff !important;
+}
+
+/* Linked cards and compact controls share the site's button feedback. */
+#content-inner #page a:is(.nav-card, .nav-item, .fav-card, .tool-card-link):is(:hover, :focus-visible),
+#body-wrap #nav .menus_item_child a:is(:hover, :focus-visible),
+#content-inner :is(.toolbox-jumps a, .about-contact-links a, .archive-months a, a.hot-official, a.wp-card-download):is(:hover, :focus-visible),
+#local-search .search-close-button:is(:hover, :focus-visible) {
+  background: var(--sb-button-hover) !important;
+  border-color: var(--sb-button-hover) !important;
+  color: var(--sb-button-hover-text) !important;
+  text-decoration: none;
+}
+#content-inner #page a:is(.nav-card, .nav-item, .fav-card, .tool-card-link):is(:hover, :focus-visible) :is(.name, .desc, .nav-card-info h3, .nav-card-info p, .fav-body h3, .fav-body p, .tool-card-title, .tool-card-desc) {
+  color: var(--sb-button-hover-text) !important;
+}

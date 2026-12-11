@@ -17,8 +17,19 @@
   if (articleIndex) body.classList.add("section-article-index");
   if (shelves.includes(section) && parts.length === 1) body.classList.add("section-shelf");
   if (directories.includes(section)) body.classList.add("section-directory");
-  if (["amazon", "nav", "cross-border", "alibaba", "fun"].includes(section)) body.classList.add("section-sticky-directory");
+  const isNavigationPage = ["amazon", "nav", "cross-border", "alibaba", "fun"].includes(section);
+  if (isNavigationPage) body.classList.add("section-sticky-directory");
   const entry = document.querySelector("#page > .article-entry, #page");
+  if (isNavigationPage && entry) {
+    for (const link of entry.querySelectorAll("a[href]:not([download])")) {
+      const href = link.getAttribute("href").trim();
+      if (!href || href.startsWith("#") || !["http:", "https:"].includes(link.protocol)) continue;
+      const samePage = link.origin === location.origin && link.pathname === location.pathname && link.search === location.search;
+      if (samePage) continue;
+      link.target = "_blank";
+      link.relList.add("noopener");
+    }
+  }
   const element = (tag, className, text) => {
     const node = document.createElement(tag);
     node.className = className;
